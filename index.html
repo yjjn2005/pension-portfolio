@@ -50,7 +50,7 @@
 </style>
 </head>
 <body>
-<style>#app-common-tools{display:block!important;height:auto!important;width:auto!important;bottom:auto!important}#app-common-tools>div{display:flex!important;width:100%!important}#app-common-tools>p{display:block!important;position:static!important;width:100%!important;text-align:left!important;margin:8px 0 0!important}</style><nav id="app-common-tools" aria-label="앱 공통 도구" style="position:sticky;top:0;z-index:1000;background:#10273a;color:white;padding:10px 14px;border-bottom:1px solid #51647a;font:14px sans-serif"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a href="https://app-list.yjjn2005.workers.dev/all-apps#toc" target="_self" style="padding:9px;border:1px solid #d2b36d;border-radius:8px;color:#f7e0a1;text-decoration:none">← 앱 주소록 목차</a><button type="button" id="copy-deployment-url" style="font:inherit;padding:9px;border:1px solid #a8b5c4;border-radius:8px;background:transparent;color:white">배포 주소 복사</button></div><p style="margin:8px 0 0;font-size:12px">최종 업데이트: 2026-11-25 <span id="deployment-copy-status" role="status"></span></p><input id="deployment-url-manual" readonly aria-label="복사할 정식 배포 주소" style="display:none;width:100%;box-sizing:border-box;margin-top:8px;padding:9px" value="https://yjjn2005.github.io/pension-portfolio/"></nav><script>document.getElementById('copy-deployment-url').onclick=function(){var u='https://yjjn2005.github.io/pension-portfolio/';function manual(){var i=document.getElementById('deployment-url-manual');i.style.display='block';i.focus();i.select();document.getElementById('deployment-copy-status').textContent='주소를 길게 눌러 복사하세요.'}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){document.getElementById('deployment-copy-status').textContent='주소를 복사했습니다.'},manual)}else{manual()}};</script>
+<style>#app-common-tools{display:block!important;height:auto!important;width:auto!important;bottom:auto!important}#app-common-tools>div{display:flex!important;width:100%!important}#app-common-tools>p{display:block!important;position:static!important;width:100%!important;text-align:left!important;margin:8px 0 0!important}</style><nav id="app-common-tools" aria-label="앱 공통 도구" style="position:sticky;top:0;z-index:1000;background:#10273a;color:white;padding:10px 14px;border-bottom:1px solid #51647a;font:14px sans-serif"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a href="https://app-list.yjjn2005.workers.dev/all-apps#toc" target="_self" style="padding:9px;border:1px solid #d2b36d;border-radius:8px;color:#f7e0a1;text-decoration:none">← 앱 주소록 목차</a><button type="button" id="copy-deployment-url" style="font:inherit;padding:9px;border:1px solid #a8b5c4;border-radius:8px;background:transparent;color:white">배포 주소 복사</button></div><p style="margin:8px 0 0;font-size:12px">최종 업데이트: 2026-12-16 <span id="deployment-copy-status" role="status"></span></p><input id="deployment-url-manual" readonly aria-label="복사할 정식 배포 주소" style="display:none;width:100%;box-sizing:border-box;margin-top:8px;padding:9px" value="https://yjjn2005.github.io/pension-portfolio/"></nav><script>document.getElementById('copy-deployment-url').onclick=function(){var u='https://yjjn2005.github.io/pension-portfolio/';function manual(){var i=document.getElementById('deployment-url-manual');i.style.display='block';i.focus();i.select();document.getElementById('deployment-copy-status').textContent='주소를 길게 눌러 복사하세요.'}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){document.getElementById('deployment-copy-status').textContent='주소를 복사했습니다.'},manual)}else{manual()}};</script>
 
 <div id="root"></div>
 <script type="text/babel">
@@ -137,7 +137,7 @@ const INITIAL_DATA = {
       taxRate: null,
       taxSaving: 0,
       withdrawAge: null,
-      note: '비과세 200만원 | 3년 의무보유 | 만기 후 연금이체 시 납입금액 10% 추가 세액공제',
+      note: '비과세 200만원 | 3년 의무보유 | 만기 후 60일 내 연금계좌 이체 시 이체액 10%(최대 300만원) 세액공제 대상 추가',
       etfs: [
         { name: 'TIGER 미국나스닥100', code: '133690', company: '미래에셋', ratio: 30, monthly: 500000, type: '미국주식', role: '코어·기술 성장', assetClass: '위험' },
         { name: 'TIGER 미국S&P500', code: '360750', company: '미래에셋', ratio: 25, monthly: 416700, type: '미국주식', role: '코어·안정 중심', assetClass: '위험' },
@@ -487,9 +487,8 @@ function Dashboard({ data, prices }) {
         </div>
         <div className="space-y-2">
           {[
-            { label: '개인연금 1 세액공제', amount: 990000, rate: '16.5%', note: '연납입 600만 × 16.5% (총급여 5,000만원 이하)' },
-            { label: 'IRP 세액공제', amount: 495000, rate: '16.5%', note: '연납입 300만 × 16.5% (총급여 5,000만원 이하)' },
-            { label: 'ISA 만기이체 추가공제', amount: 300000, rate: '10.0%', note: '만기 후 연금계좌 이체 시' },
+            { label: '개인연금 1 세액공제', amount: 990000, rate: '16.5%', note: '연납입 600만 × 16.5% (총급여 5,500만원 이하)' },
+            { label: 'IRP 세액공제', amount: 495000, rate: '16.5%', note: '연납입 300만 × 16.5% (총급여 5,500만원 이하)' },
             { label: 'ISA 비과세 혜택', amount: 330000, rate: '—', note: '수익 200만 × 15.4% 절감' },
           ].map((item, i) => (
             <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-gray-950 border border-gray-900">
@@ -931,7 +930,7 @@ function App() {
         )}
       </main>
 
-      <footer className="max-w-6xl mx-auto px-4 pb-10 text-center text-xs text-gray-500">최종 업데이트: 2026-11-24</footer>
+      <footer className="max-w-6xl mx-auto px-4 pb-10 text-center text-xs text-gray-500">최종 업데이트: 2026-12-16</footer>
 
       {editAccount && <EditModal account={editAccount} onSave={handleEditSave} onClose={() => setEditAccount(null)} />}
       {showSettings && (
